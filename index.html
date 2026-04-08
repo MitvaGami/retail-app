@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Retail App</title>
+</head>
+<body>
+
+<h2>Add Product</h2>
+<input id="id" placeholder="ID"><br><br>
+<input id="name" placeholder="Name"><br><br>
+<input id="price" placeholder="Price"><br><br>
+<button onclick="addProduct()">Add</button>
+
+<h2>Products</h2>
+<button onclick="getProducts()">Load Products</button>
+<ul id="list"></ul>
+
+<script>
+const API = "https://xph6udjwyi.execute-api.us-east-1.amazonaws.com";
+
+async function addProduct() {
+  const id = document.getElementById("id").value;
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+
+  await fetch(API + "/add", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ id, name, price })
+  });
+
+  alert("Product Added!");
+}
+
+async function getProducts() {
+  const res = await fetch(API + "/products");
+  const data = await res.json();
+
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  data.forEach(p => {
+    const li = document.createElement("li");
+    li.innerText = p.name + " - ₹" + p.price;
+    list.appendChild(li);
+  });
+}
+</script>
+
+</body>
+</html>
